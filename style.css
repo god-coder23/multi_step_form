@@ -1,0 +1,172 @@
+.heading{
+    color: blue;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    margin-left: 40%;
+    margin-top: 20%;
+    font-size: 50px;
+    line-height: 1;
+}
+.heading.gradient{
+    background: linear-gradient(0deg,purple,red);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.heading1{
+    color: red;
+    font-family:fantasy;
+    margin-left: 45%;
+    font-size: 25px;
+}
+.heading2{
+    color: blue;
+    font-family:fantasy;
+    margin-left: 45%;
+    font-size: 25px;
+}
+
+.heading1.gradient{
+    background: linear-gradient(90deg, #00f5ff, #00ffb3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.heading2.gradient{
+    background: linear-gradient(90deg, #00f5ff, #00ffb3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glitch 10s infinite;
+}
+.para{
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    margin-left: 35%;
+}
+.p3{
+    margin-left: 10%;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    justify-content: center;
+    color: white;
+}
+
+.card {
+    background: #222;
+    padding: 10px;
+    text-align: center;
+    border-radius: 5px;
+    transition: 0.6s;
+    filter: blur(2px);
+    backdrop-filter: blur(10px);
+    animation: pop 0.8s ease forwards,
+               float 3s infinite;
+    opacity: 0;
+    transform: translateY(30px);
+
+}
+.card:hover{
+    filter: blur(0px);
+    transform: translate(-10px);
+    box-shadow: 0 0 10px purple,
+                0 0 10px pink;
+    border-color: purple;
+}
+body{
+    background-image: url('images/bg1.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100vh;
+}
+.ai_image img{
+    display: grid;
+    width: 200px;
+    height: 200px;
+    filter: blur(3px);
+    opacity: 50%;
+    animation: rotate 10s infinite ;
+    margin-left: 43%;
+    margin-top: 0%;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    
+}
+
+.c1{
+    animation-delay: 0.3s;
+}
+.c2{
+    animation-delay: 0.7s;
+}
+.c3{
+    animation-delay: 1.5s;
+}
+
+.btn button {
+    position: relative;
+    top: 66%; /* adjust this up/down */
+    left: 44.5%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+    background-color: rgb(0, 229, 255);
+    border-radius: 10px;
+    width: 150px;
+    height: 40px;
+    animation: btn 5s infinite;
+}
+.btn button:hover{
+    cursor: pointer;
+}
+
+@keyframes btn {
+    0%{
+        transform: translateX(0px);
+        transform: translateY(0px);
+    }
+    50%{
+        transform: translateX(-10px);
+        transform: translateY(10px);
+    }
+    75%{
+        transform: translateX(10px);
+        transform: translateY(-10px);
+    }
+    100%{
+        transform: translateX(0);
+        transform: translateY(0);
+    }
+}
+.c1 { animation-delay: 0.2s, 1s; }
+.c2 { animation-delay: 0.6s, 1.4s; }
+.c3 { animation-delay: 1.0s, 1.8s; }
+
+@keyframes pop {
+    from {
+    opacity: 0;
+    transform: translateY(30px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes float {
+    0%{transform: translateY(0);}
+    50%{transform: translateY(-5px);}
+    100%{transform: translateY(0px);}
+}
+@keyframes rotate {
+    0%{transform: rotate(0);}
+    100%{transform: rotate(360deg);}
+}
+@keyframes glitch {
+  0% { text-shadow: 0 0 2px red; }
+  20% { text-shadow: -2px 2px 2px blue; }
+  40% { text-shadow: 2px -2px 2px green; }
+  60% { text-shadow: -1px 1px 2px cyan; }
+  80% { text-shadow: 1px -1px 1px orange; }
+  100% { text-shadow: 0 0 2px red; }
+}
